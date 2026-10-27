@@ -1,0 +1,2813 @@
+CONFIGURATION: des_fsm
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv -I rtl rtl/des_core.v; read_verilog -sv -I rtl rtl/fsm_ctrl.v; read_verilog -sv -I rtl rtl/noise_gen.v; read_verilog -sv -I rtl rtl/des_top.v; chparam -set WITH_NOISE 0 des_top; hierarchy -check -top des_top; flatten; proc; opt; fsm; opt; memory; opt; techmap; opt; stat -json' --
+
+1. Executing Verilog-2005 frontend: rtl/des_core.v
+Parsing SystemVerilog input from `rtl/des_core.v' to AST representation.
+Generating RTLIL representation for module `\des_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fsm_ctrl.v
+Parsing SystemVerilog input from `rtl/fsm_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\fsm_ctrl'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/noise_gen.v
+Parsing SystemVerilog input from `rtl/noise_gen.v' to AST representation.
+Generating RTLIL representation for module `\noise_gen'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/des_top.v
+Parsing SystemVerilog input from `rtl/des_top.v' to AST representation.
+Generating RTLIL representation for module `\des_top'.
+Successfully finished Verilog frontend.
+Parameter \WITH_NOISE = 0
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\des_top'.
+Parameter \WITH_NOISE = 0
+Generating RTLIL representation for module `$paramod\des_top\WITH_NOISE=s32'00000000000000000000000000000000'.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \des_top
+Used module:     \fsm_ctrl
+Used module:     \des_core
+Parameter \IDLE_GAP = 8'00010100
+
+6.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fsm_ctrl'.
+Parameter \IDLE_GAP = 8'00010100
+Generating RTLIL representation for module `$paramod\fsm_ctrl\IDLE_GAP=8'00010100'.
+
+6.3. Analyzing design hierarchy..
+Top module:  \des_top
+Used module:     $paramod\fsm_ctrl\IDLE_GAP=8'00010100
+Used module:     \des_core
+
+6.4. Analyzing design hierarchy..
+Top module:  \des_top
+Used module:     $paramod\fsm_ctrl\IDLE_GAP=8'00010100
+Used module:     \des_core
+Removing unused module `\noise_gen'.
+Removing unused module `\fsm_ctrl'.
+Removed 2 unused modules.
+
+7. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\fsm_ctrl\IDLE_GAP=8'00010100.
+Deleting now unused module des_core.
+<suppressed ~2 debug messages>
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297 in module des_top.
+Marked 4 switch rules as full_case in process $flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297 in module des_top.
+Marked 3 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:85$39 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:69$49 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:70$60 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:78$79 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:78$79 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:78$86 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:78$86 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:77$93 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:77$93 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:77$100 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:77$100 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:76$107 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:76$107 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:76$114 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:76$114 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:75$121 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:75$121 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:75$128 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:75$128 in module des_top.
+Removed a total of 9 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 344 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \u_fsm.rst_n in `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+Found async reset \u_des.rst_n in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 8 switches.
+<suppressed ~10 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+     1/10: $flatten\u_fsm.$0\start[0:0]
+     2/10: $flatten\u_fsm.$0\gap_cnt[7:0]
+     3/10: $flatten\u_fsm.$0\combo[3:0]
+     4/10: $flatten\u_fsm.$0\err_count[7:0]
+     5/10: $flatten\u_fsm.$0\fail_led[0:0]
+     6/10: $flatten\u_fsm.$0\pass_led[0:0]
+     7/10: $flatten\u_fsm.$0\pt_o[63:0]
+     8/10: $flatten\u_fsm.$0\key_o[63:0]
+     9/10: $flatten\u_fsm.$0\status_sel[3:0]
+    10/10: $flatten\u_fsm.$0\state[1:0]
+Creating decoders for process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+     1/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [63]
+     2/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [0]
+     3/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [1]
+     4/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [2]
+     5/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [3]
+     6/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [4]
+     7/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [5]
+     8/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [6]
+     9/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [7]
+    10/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [8]
+    11/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [9]
+    12/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [10]
+    13/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [11]
+    14/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [12]
+    15/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [13]
+    16/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [14]
+    17/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [15]
+    18/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [16]
+    19/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [17]
+    20/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [18]
+    21/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [19]
+    22/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [20]
+    23/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [21]
+    24/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [22]
+    25/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [23]
+    26/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [24]
+    27/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [25]
+    28/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [26]
+    29/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [27]
+    30/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [28]
+    31/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [29]
+    32/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [30]
+    33/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [31]
+    34/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [32]
+    35/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [33]
+    36/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [34]
+    37/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [35]
+    38/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [36]
+    39/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [37]
+    40/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [38]
+    41/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [39]
+    42/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [40]
+    43/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [41]
+    44/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [42]
+    45/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [43]
+    46/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [44]
+    47/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [45]
+    48/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [46]
+    49/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [47]
+    50/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [48]
+    51/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [49]
+    52/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [50]
+    53/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [51]
+    54/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [52]
+    55/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [53]
+    56/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [54]
+    57/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [55]
+    58/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [56]
+    59/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [57]
+    60/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [58]
+    61/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [59]
+    62/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [60]
+    63/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [61]
+    64/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [62]
+    65/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.x[63:0]$46
+    66/75: $flatten\u_des.$1\des_fp$func$rtl/des_core.v:123$18.x[63:0]$44
+    67/75: $flatten\u_des.$1\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$43
+    68/75: $flatten\u_des.$0\done[0:0]
+    69/75: $flatten\u_des.$0\d_r[27:0]
+    70/75: $flatten\u_des.$0\c_r[27:0]
+    71/75: $flatten\u_des.$0\r_r[31:0]
+    72/75: $flatten\u_des.$0\l_r[31:0]
+    73/75: $flatten\u_des.$0\state[1:0]
+    74/75: $flatten\u_des.$0\round_no[4:0]
+    75/75: $flatten\u_des.$0\ciphertext[63:0]
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+     1/1: $flatten\u_des.$1\two_shift$func$rtl/des_core.v:69$19.$result[0:0]$53
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$54'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+     1/1: $flatten\u_des.$1\two_shift$func$rtl/des_core.v:70$21.$result[0:0]$64
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$65'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:71$71'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:74$75'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+     1/1: $flatten\u_des.$1\des_s8$func$rtl/des_core.v:78$25.$result[3:0]$85
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+     1/1: $flatten\u_des.$1\des_s7$func$rtl/des_core.v:78$26.$result[3:0]$92
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+     1/1: $flatten\u_des.$1\des_s6$func$rtl/des_core.v:77$27.$result[3:0]$99
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+     1/1: $flatten\u_des.$1\des_s5$func$rtl/des_core.v:77$28.$result[3:0]$106
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+     1/1: $flatten\u_des.$1\des_s4$func$rtl/des_core.v:76$29.$result[3:0]$113
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+     1/1: $flatten\u_des.$1\des_s3$func$rtl/des_core.v:76$30.$result[3:0]$120
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+     1/1: $flatten\u_des.$1\des_s2$func$rtl/des_core.v:75$31.$result[3:0]$127
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+     1/1: $flatten\u_des.$1\des_s1$func$rtl/des_core.v:75$32.$result[3:0]$134
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:79$135'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:82$139'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:83$143'.
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:61$261_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:61$262_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:61$263_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:63$264_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:63$265_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:63$266_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:65$267_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:65$268_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:65$269_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:67$270_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:67$271_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:67$272_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:69$273_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:69$274_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:69$275_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:71$276_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:71$277_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:71$278_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:73$279_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:73$280_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:73$281_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:75$282_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:75$283_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:75$284_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:77$285_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:77$286_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:77$287_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:79$288_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:79$289_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:79$290_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.\u_des.two_shift$func$rtl/des_core.v:69$1.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+No latch inferred for signal `\des_top.\u_des.rot$func$rtl/des_core.v:69$2.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$54'.
+No latch inferred for signal `\des_top.\u_des.two_shift$func$rtl/des_core.v:70$3.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+No latch inferred for signal `\des_top.\u_des.rot$func$rtl/des_core.v:70$4.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$65'.
+No latch inferred for signal `\des_top.\u_des.des_pc2$func$rtl/des_core.v:71$5.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:71$71'.
+No latch inferred for signal `\des_top.\u_des.des_e$func$rtl/des_core.v:74$6.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:74$75'.
+No latch inferred for signal `\des_top.\u_des.des_s8$func$rtl/des_core.v:78$7.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+No latch inferred for signal `\des_top.\u_des.des_s7$func$rtl/des_core.v:78$8.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+No latch inferred for signal `\des_top.\u_des.des_s6$func$rtl/des_core.v:77$9.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+No latch inferred for signal `\des_top.\u_des.des_s5$func$rtl/des_core.v:77$10.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+No latch inferred for signal `\des_top.\u_des.des_s4$func$rtl/des_core.v:76$11.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+No latch inferred for signal `\des_top.\u_des.des_s3$func$rtl/des_core.v:76$12.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+No latch inferred for signal `\des_top.\u_des.des_s2$func$rtl/des_core.v:75$13.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+No latch inferred for signal `\des_top.\u_des.des_s1$func$rtl/des_core.v:75$14.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+No latch inferred for signal `\des_top.\u_des.des_p$func$rtl/des_core.v:79$15.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:79$135'.
+No latch inferred for signal `\des_top.\u_des.des_ip$func$rtl/des_core.v:82$16.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:82$139'.
+No latch inferred for signal `\des_top.\u_des.des_pc1$func$rtl/des_core.v:83$17.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:83$143'.
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\des_top.\u_fsm.start' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$728' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.state' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$733' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.status_sel' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$738' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.key_o' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$743' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.pt_o' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$748' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.pass_led' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$753' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.fail_led' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$758' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.err_count' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$763' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.combo' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$768' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.gap_cnt' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$773' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.ciphertext' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$778' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.done' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$783' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.round_no' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$788' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.state' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$793' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.l_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$798' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.r_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$803' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.c_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$808' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.d_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$813' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.des_fp$func$rtl/des_core.v:123$18.$result' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$818' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.des_fp$func$rtl/des_core.v:123$18.x' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$823' with positive edge clock and positive level reset.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+Removing empty process `des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+Removing empty process `des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+Found and cleaned up 3 empty switches in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:69$54'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:70$65'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:71$71'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:74$75'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:79$135'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:82$139'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:83$143'.
+Cleaned up 18 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~54 debug messages>
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 314 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 202 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 201 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~339 debug messages>
+Removed a total of 113 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$606.
+    dead port 2/2 on $mux $procmux$606.
+    dead port 1/2 on $mux $procmux$603.
+    dead port 2/2 on $mux $procmux$603.
+    dead port 1/2 on $mux $procmux$600.
+    dead port 2/2 on $mux $procmux$600.
+    dead port 1/2 on $mux $procmux$597.
+    dead port 2/2 on $mux $procmux$597.
+    dead port 1/2 on $mux $procmux$594.
+    dead port 2/2 on $mux $procmux$594.
+    dead port 1/2 on $mux $procmux$591.
+    dead port 2/2 on $mux $procmux$591.
+    dead port 1/2 on $mux $procmux$588.
+    dead port 2/2 on $mux $procmux$588.
+    dead port 1/2 on $mux $procmux$585.
+    dead port 2/2 on $mux $procmux$585.
+    dead port 1/2 on $mux $procmux$582.
+    dead port 2/2 on $mux $procmux$582.
+    dead port 1/2 on $mux $procmux$579.
+    dead port 2/2 on $mux $procmux$579.
+    dead port 1/2 on $mux $procmux$576.
+    dead port 2/2 on $mux $procmux$576.
+    dead port 1/2 on $mux $procmux$573.
+    dead port 2/2 on $mux $procmux$573.
+    dead port 1/2 on $mux $procmux$570.
+    dead port 2/2 on $mux $procmux$570.
+    dead port 1/2 on $mux $procmux$567.
+    dead port 2/2 on $mux $procmux$567.
+    dead port 1/2 on $mux $procmux$564.
+    dead port 2/2 on $mux $procmux$564.
+    dead port 1/2 on $mux $procmux$561.
+    dead port 2/2 on $mux $procmux$561.
+    dead port 1/2 on $mux $procmux$558.
+    dead port 2/2 on $mux $procmux$558.
+    dead port 1/2 on $mux $procmux$555.
+    dead port 2/2 on $mux $procmux$555.
+    dead port 1/2 on $mux $procmux$552.
+    dead port 2/2 on $mux $procmux$552.
+    dead port 1/2 on $mux $procmux$549.
+    dead port 2/2 on $mux $procmux$549.
+    dead port 1/2 on $mux $procmux$546.
+    dead port 2/2 on $mux $procmux$546.
+    dead port 1/2 on $mux $procmux$543.
+    dead port 2/2 on $mux $procmux$543.
+    dead port 1/2 on $mux $procmux$540.
+    dead port 2/2 on $mux $procmux$540.
+    dead port 1/2 on $mux $procmux$537.
+    dead port 2/2 on $mux $procmux$537.
+    dead port 1/2 on $mux $procmux$534.
+    dead port 2/2 on $mux $procmux$534.
+    dead port 1/2 on $mux $procmux$531.
+    dead port 2/2 on $mux $procmux$531.
+    dead port 1/2 on $mux $procmux$528.
+    dead port 2/2 on $mux $procmux$528.
+    dead port 1/2 on $mux $procmux$525.
+    dead port 2/2 on $mux $procmux$525.
+    dead port 1/2 on $mux $procmux$522.
+    dead port 2/2 on $mux $procmux$522.
+    dead port 1/2 on $mux $procmux$519.
+    dead port 2/2 on $mux $procmux$519.
+    dead port 1/2 on $mux $procmux$516.
+    dead port 2/2 on $mux $procmux$516.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 2/2 on $mux $procmux$513.
+    dead port 1/2 on $mux $procmux$654.
+    dead port 2/2 on $mux $procmux$654.
+    dead port 1/2 on $mux $procmux$510.
+    dead port 2/2 on $mux $procmux$510.
+    dead port 1/2 on $mux $procmux$507.
+    dead port 2/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$651.
+    dead port 2/2 on $mux $procmux$651.
+    dead port 1/2 on $mux $procmux$504.
+    dead port 2/2 on $mux $procmux$504.
+    dead port 1/2 on $mux $procmux$501.
+    dead port 2/2 on $mux $procmux$501.
+    dead port 1/2 on $mux $procmux$648.
+    dead port 2/2 on $mux $procmux$648.
+    dead port 1/2 on $mux $procmux$498.
+    dead port 2/2 on $mux $procmux$498.
+    dead port 1/2 on $mux $procmux$495.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$645.
+    dead port 2/2 on $mux $procmux$645.
+    dead port 1/2 on $mux $procmux$492.
+    dead port 2/2 on $mux $procmux$492.
+    dead port 1/2 on $mux $procmux$489.
+    dead port 2/2 on $mux $procmux$489.
+    dead port 1/2 on $mux $procmux$642.
+    dead port 2/2 on $mux $procmux$642.
+    dead port 1/2 on $mux $procmux$486.
+    dead port 2/2 on $mux $procmux$486.
+    dead port 1/2 on $mux $procmux$483.
+    dead port 2/2 on $mux $procmux$483.
+    dead port 1/2 on $mux $procmux$639.
+    dead port 2/2 on $mux $procmux$639.
+    dead port 1/2 on $mux $procmux$480.
+    dead port 2/2 on $mux $procmux$480.
+    dead port 1/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 1/2 on $mux $procmux$477.
+    dead port 2/2 on $mux $procmux$477.
+    dead port 1/2 on $mux $procmux$636.
+    dead port 2/2 on $mux $procmux$636.
+    dead port 1/2 on $mux $procmux$474.
+    dead port 2/2 on $mux $procmux$474.
+    dead port 1/2 on $mux $procmux$471.
+    dead port 2/2 on $mux $procmux$471.
+    dead port 1/2 on $mux $procmux$633.
+    dead port 2/2 on $mux $procmux$633.
+    dead port 1/2 on $mux $procmux$468.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 1/2 on $mux $procmux$465.
+    dead port 2/2 on $mux $procmux$465.
+    dead port 1/2 on $mux $procmux$630.
+    dead port 2/2 on $mux $procmux$630.
+    dead port 1/2 on $mux $procmux$462.
+    dead port 2/2 on $mux $procmux$462.
+    dead port 1/2 on $mux $procmux$627.
+    dead port 2/2 on $mux $procmux$627.
+    dead port 1/2 on $mux $procmux$624.
+    dead port 2/2 on $mux $procmux$624.
+    dead port 1/2 on $mux $procmux$621.
+    dead port 2/2 on $mux $procmux$621.
+    dead port 1/2 on $mux $procmux$711.
+    dead port 2/2 on $mux $procmux$711.
+    dead port 1/2 on $mux $procmux$618.
+    dead port 2/2 on $mux $procmux$618.
+    dead port 1/2 on $mux $procmux$609.
+    dead port 2/2 on $mux $procmux$609.
+    dead port 1/2 on $mux $procmux$615.
+    dead port 2/2 on $mux $procmux$615.
+    dead port 1/2 on $mux $procmux$612.
+    dead port 2/2 on $mux $procmux$612.
+Removed 134 multiplexer ports.
+<suppressed ~57 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 134 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$773 ($adff) from module des_top (D = $procmux$410_Y, Q = \u_fsm.gap_cnt).
+Adding EN signal on $procdff$793 ($adff) from module des_top (D = $procmux$692_Y, Q = \u_des.state).
+Adding EN signal on $procdff$753 ($adff) from module des_top (D = $procmux$432_Y, Q = \u_fsm.pass_led).
+Adding EN signal on $procdff$733 ($adff) from module des_top (D = $procmux$454_Y, Q = \u_fsm.state).
+Adding EN signal on $procdff$803 ($adff) from module des_top (D = $procmux$675_Y, Q = \u_des.r_r).
+Adding EN signal on $procdff$798 ($adff) from module des_top (D = $procmux$682_Y, Q = \u_des.l_r).
+Adding EN signal on $procdff$763 ($adff) from module des_top (D = $flatten\u_fsm.$add$rtl/fsm_ctrl.v:107$304_Y, Q = \u_fsm.err_count).
+Adding EN signal on $procdff$738 ($adff) from module des_top (D = \u_fsm.combo, Q = \u_fsm.status_sel).
+Adding EN signal on $procdff$748 ($adff) from module des_top (D = $flatten\u_fsm.$memrd$\rom_pt$rtl/fsm_ctrl.v:96$300_DATA, Q = \u_fsm.pt_o).
+Adding EN signal on $procdff$758 ($adff) from module des_top (D = $procmux$426_Y, Q = \u_fsm.fail_led).
+Adding EN signal on $procdff$778 ($adff) from module des_top (D = { \u_des.l_r [24] \u_des.r_r [24] \u_des.l_r [16] \u_des.r_r [16] \u_des.l_r [8] \u_des.r_r [8] \u_des.l_r [0] \u_des.r_r [0] \u_des.l_r [25] \u_des.r_r [25] \u_des.l_r [17] \u_des.r_r [17] \u_des.l_r [9] \u_des.r_r [9] \u_des.l_r [1] \u_des.r_r [1] \u_des.l_r [26] \u_des.r_r [26] \u_des.l_r [18] \u_des.r_r [18] \u_des.l_r [10] \u_des.r_r [10] \u_des.l_r [2] \u_des.r_r [2] \u_des.l_r [27] \u_des.r_r [27] \u_des.l_r [19] \u_des.r_r [19] \u_des.l_r [11] \u_des.r_r [11] \u_des.l_r [3] \u_des.r_r [3] \u_des.l_r [28] \u_des.r_r [28] \u_des.l_r [20] \u_des.r_r [20] \u_des.l_r [12] \u_des.r_r [12] \u_des.l_r [4] \u_des.r_r [4] \u_des.l_r [29] \u_des.r_r [29] \u_des.l_r [21] \u_des.r_r [21] \u_des.l_r [13] \u_des.r_r [13] \u_des.l_r [5] \u_des.r_r [5] \u_des.l_r [30] \u_des.r_r [30] \u_des.l_r [22] \u_des.r_r [22] \u_des.l_r [14] \u_des.r_r [14] \u_des.l_r [6] \u_des.r_r [6] \u_des.l_r [31] \u_des.r_r [31] \u_des.l_r [23] \u_des.r_r [23] \u_des.l_r [15] \u_des.r_r [15] \u_des.l_r [7] \u_des.r_r [7] }, Q = \u_des.ciphertext).
+Adding EN signal on $procdff$813 ($adff) from module des_top (D = $procmux$661_Y, Q = \u_des.d_r).
+Adding EN signal on $procdff$788 ($adff) from module des_top (D = $procmux$702_Y, Q = \u_des.round_no).
+Adding EN signal on $procdff$808 ($adff) from module des_top (D = $procmux$668_Y, Q = \u_des.c_r).
+Adding EN signal on $procdff$743 ($adff) from module des_top (D = $flatten\u_fsm.$memrd$\rom_key$rtl/fsm_ctrl.v:95$299_DATA, Q = \u_fsm.key_o).
+Adding EN signal on $procdff$768 ($adff) from module des_top (D = $flatten\u_fsm.$ternary$rtl/fsm_ctrl.v:82$296_Y, Q = \u_fsm.combo).
+Setting constant 0-bit at position 0 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 1 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 2 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 3 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 4 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 5 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 6 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 7 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 8 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 9 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 10 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 11 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 12 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 13 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 14 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 15 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 16 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 17 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 18 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 19 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 20 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 21 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 22 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 23 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 24 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 25 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 26 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 27 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 28 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 29 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 30 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 31 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 32 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 33 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 34 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 35 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 36 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 37 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 38 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 39 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 40 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 41 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 42 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 43 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 44 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 45 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 46 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 47 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 48 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 49 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 50 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 51 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 52 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 53 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 54 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 55 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 56 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 57 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 58 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 59 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 60 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 61 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 62 on $procdff$818 ($adff) from module des_top.
+Setting constant 0-bit at position 63 on $procdff$818 ($adff) from module des_top.
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 13 unused cells and 426 unused wires.
+<suppressed ~16 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~7 debug messages>
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 147 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 138 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 134 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 134 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+9.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing FSM pass (extract and optimize FSM).
+
+10.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+10.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+10.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 134 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 134 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+11.9. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing MEMORY pass.
+
+12.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+12.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+12.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+12.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$399'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$395'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$391'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$387'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$383'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$379'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$375'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$371'[0] in module `\des_top':
+    no output FF found.
+Checking read port `\u_fsm.rom_key'[0] in module `\des_top':
+    merging output FF to cell.
+Checking read port `\u_fsm.rom_pt'[0] in module `\des_top':
+    merging output FF to cell.
+Checking read port `\u_fsm.rom_ct'[0] in module `\des_top':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$399'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$395'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$391'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$387'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$383'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$379'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$375'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$371'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `\u_fsm.rom_ct'[0] in module `\des_top':
+    address FF has async set and/or reset, not supported.
+
+12.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 2 unused cells and 130 unused wires.
+<suppressed ~3 debug messages>
+
+12.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+12.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+12.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$399 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$395 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$391 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$387 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$383 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$379 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$375 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$371 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \u_fsm.rom_key in module \des_top:
+  created 10 $dff cells and 0 static cells of width 64.
+Extracted data FF from read port 0 of des_top.u_fsm.rom_key: $\u_fsm.rom_key$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \u_fsm.rom_pt in module \des_top:
+  created 10 $dff cells and 0 static cells of width 64.
+Extracted data FF from read port 0 of des_top.u_fsm.rom_pt: $\u_fsm.rom_pt$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \u_fsm.rom_ct in module \des_top:
+  created 10 $dff cells and 0 static cells of width 64.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~2 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 636 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 635 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~602 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 635 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 619 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 1 unused cells and 560 unused wires.
+<suppressed ~2 debug messages>
+
+13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~634 debug messages>
+
+13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 618 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing TECHMAP pass (map to technology primitives).
+
+14.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+14.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=8:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=8:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=8:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=4:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=4:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=4:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$le:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~1248 debug messages>
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~1902 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 4800 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 3990 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 3548 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 3401 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 3396 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~4212 debug messages>
+Removed a total of 1404 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 3396 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 82 unused cells and 706 unused wires.
+<suppressed ~83 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~19 debug messages>
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 3295 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+15.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 3295 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+15.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+15.23. Finished fast OPT passes. (There is nothing left to do.)
+{
+   "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\des_top": {
+         "num_wires":         822,
+         "num_wire_bits":     6306,
+         "num_pub_wires":     102,
+         "num_pub_wire_bits": 1853,
+         "num_ports":         12,
+         "num_port_bits":     182,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3295,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 294,
+            "$_DFFE_PN0P_": 339,
+            "$_DFF_PN0_": 2,
+            "$_MUX_": 2193,
+            "$_NOT_": 54,
+            "$_OR_": 246,
+            "$_XOR_": 165,
+            "$scopeinfo": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         822,
+         "num_wire_bits":     6306,
+         "num_pub_wires":     102,
+         "num_pub_wire_bits": 1853,
+         "num_ports":         12,
+         "num_port_bits":     182,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3295,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 294,
+            "$_DFFE_PN0P_": 339,
+            "$_DFF_PN0_": 2,
+            "$_MUX_": 2193,
+            "$_NOT_": 54,
+            "$_OR_": 246,
+            "$_XOR_": 165,
+            "$scopeinfo": 2
+         }
+      }
+}
+
+End of script. Logfile hash: 55d1bc2214, time: 0.21s, user: 0.22s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 28% 20x opt_expr (0 sec), 17% 15x opt_clean (0 sec), ...
+
+CONFIGURATION: des_fsm_noise
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv -I rtl rtl/des_core.v; read_verilog -sv -I rtl rtl/fsm_ctrl.v; read_verilog -sv -I rtl rtl/noise_gen.v; read_verilog -sv -I rtl rtl/des_top.v; chparam -set WITH_NOISE 1 des_top; hierarchy -check -top des_top; flatten; proc; opt; fsm; opt; memory; opt; techmap; opt; stat -json' --
+
+1. Executing Verilog-2005 frontend: rtl/des_core.v
+Parsing SystemVerilog input from `rtl/des_core.v' to AST representation.
+Generating RTLIL representation for module `\des_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fsm_ctrl.v
+Parsing SystemVerilog input from `rtl/fsm_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\fsm_ctrl'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/noise_gen.v
+Parsing SystemVerilog input from `rtl/noise_gen.v' to AST representation.
+Generating RTLIL representation for module `\noise_gen'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/des_top.v
+Parsing SystemVerilog input from `rtl/des_top.v' to AST representation.
+Generating RTLIL representation for module `\des_top'.
+Successfully finished Verilog frontend.
+Parameter \WITH_NOISE = 1
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\des_top'.
+Parameter \WITH_NOISE = 1
+Generating RTLIL representation for module `$paramod\des_top\WITH_NOISE=s32'00000000000000000000000000000001'.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \des_top
+Used module:     \fsm_ctrl
+Used module:     \des_core
+Used module:     \noise_gen
+Parameter \IDLE_GAP = 8'00010100
+
+6.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fsm_ctrl'.
+Parameter \IDLE_GAP = 8'00010100
+Generating RTLIL representation for module `$paramod\fsm_ctrl\IDLE_GAP=8'00010100'.
+
+6.3. Analyzing design hierarchy..
+Top module:  \des_top
+Used module:     $paramod\fsm_ctrl\IDLE_GAP=8'00010100
+Used module:     \des_core
+Used module:     \noise_gen
+
+6.4. Analyzing design hierarchy..
+Top module:  \des_top
+Used module:     $paramod\fsm_ctrl\IDLE_GAP=8'00010100
+Used module:     \des_core
+Used module:     \noise_gen
+Removing unused module `\fsm_ctrl'.
+Removed 1 unused modules.
+
+7. Executing FLATTEN pass (flatten design).
+Deleting now unused module noise_gen.
+Deleting now unused module $paramod\fsm_ctrl\IDLE_GAP=8'00010100.
+Deleting now unused module des_core.
+<suppressed ~3 debug messages>
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297 in module des_top.
+Marked 4 switch rules as full_case in process $flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297 in module des_top.
+Marked 3 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:85$39 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:69$49 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:70$60 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:78$79 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:78$79 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:78$86 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:78$86 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:77$93 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:77$93 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:77$100 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:77$100 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:76$107 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:76$107 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:76$114 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:76$114 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:75$121 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:75$121 in module des_top.
+Removed 1 dead cases from process $flatten\u_des.$proc$rtl/des_core.v:75$128 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\u_des.$proc$rtl/des_core.v:75$128 in module des_top.
+Marked 1 switch rules as full_case in process $flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258 in module des_top.
+Removed a total of 9 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 344 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \u_fsm.rst_n in `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+Found async reset \u_des.rst_n in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+Found async reset \g_noise.u_noise.rst_n in `\des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 8 switches.
+<suppressed ~11 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+     1/10: $flatten\u_fsm.$0\start[0:0]
+     2/10: $flatten\u_fsm.$0\gap_cnt[7:0]
+     3/10: $flatten\u_fsm.$0\combo[3:0]
+     4/10: $flatten\u_fsm.$0\err_count[7:0]
+     5/10: $flatten\u_fsm.$0\fail_led[0:0]
+     6/10: $flatten\u_fsm.$0\pass_led[0:0]
+     7/10: $flatten\u_fsm.$0\pt_o[63:0]
+     8/10: $flatten\u_fsm.$0\key_o[63:0]
+     9/10: $flatten\u_fsm.$0\status_sel[3:0]
+    10/10: $flatten\u_fsm.$0\state[1:0]
+Creating decoders for process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+     1/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [63]
+     2/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [0]
+     3/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [1]
+     4/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [2]
+     5/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [3]
+     6/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [4]
+     7/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [5]
+     8/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [6]
+     9/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [7]
+    10/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [8]
+    11/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [9]
+    12/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [10]
+    13/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [11]
+    14/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [12]
+    15/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [13]
+    16/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [14]
+    17/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [15]
+    18/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [16]
+    19/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [17]
+    20/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [18]
+    21/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [19]
+    22/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [20]
+    23/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [21]
+    24/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [22]
+    25/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [23]
+    26/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [24]
+    27/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [25]
+    28/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [26]
+    29/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [27]
+    30/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [28]
+    31/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [29]
+    32/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [30]
+    33/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [31]
+    34/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [32]
+    35/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [33]
+    36/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [34]
+    37/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [35]
+    38/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [36]
+    39/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [37]
+    40/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [38]
+    41/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [39]
+    42/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [40]
+    43/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [41]
+    44/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [42]
+    45/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [43]
+    46/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [44]
+    47/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [45]
+    48/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [46]
+    49/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [47]
+    50/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [48]
+    51/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [49]
+    52/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [50]
+    53/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [51]
+    54/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [52]
+    55/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [53]
+    56/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [54]
+    57/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [55]
+    58/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [56]
+    59/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [57]
+    60/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [58]
+    61/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [59]
+    62/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [60]
+    63/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [61]
+    64/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$45 [62]
+    65/75: $flatten\u_des.$2\des_fp$func$rtl/des_core.v:123$18.x[63:0]$46
+    66/75: $flatten\u_des.$1\des_fp$func$rtl/des_core.v:123$18.x[63:0]$44
+    67/75: $flatten\u_des.$1\des_fp$func$rtl/des_core.v:123$18.$result[63:0]$43
+    68/75: $flatten\u_des.$0\done[0:0]
+    69/75: $flatten\u_des.$0\d_r[27:0]
+    70/75: $flatten\u_des.$0\c_r[27:0]
+    71/75: $flatten\u_des.$0\r_r[31:0]
+    72/75: $flatten\u_des.$0\l_r[31:0]
+    73/75: $flatten\u_des.$0\state[1:0]
+    74/75: $flatten\u_des.$0\round_no[4:0]
+    75/75: $flatten\u_des.$0\ciphertext[63:0]
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+     1/1: $flatten\u_des.$1\two_shift$func$rtl/des_core.v:69$19.$result[0:0]$53
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$54'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+     1/1: $flatten\u_des.$1\two_shift$func$rtl/des_core.v:70$21.$result[0:0]$64
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$65'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:71$71'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:74$75'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+     1/1: $flatten\u_des.$1\des_s8$func$rtl/des_core.v:78$25.$result[3:0]$85
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+     1/1: $flatten\u_des.$1\des_s7$func$rtl/des_core.v:78$26.$result[3:0]$92
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+     1/1: $flatten\u_des.$1\des_s6$func$rtl/des_core.v:77$27.$result[3:0]$99
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+     1/1: $flatten\u_des.$1\des_s5$func$rtl/des_core.v:77$28.$result[3:0]$106
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+     1/1: $flatten\u_des.$1\des_s4$func$rtl/des_core.v:76$29.$result[3:0]$113
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+     1/1: $flatten\u_des.$1\des_s3$func$rtl/des_core.v:76$30.$result[3:0]$120
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+     1/1: $flatten\u_des.$1\des_s2$func$rtl/des_core.v:75$31.$result[3:0]$127
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+     1/1: $flatten\u_des.$1\des_s1$func$rtl/des_core.v:75$32.$result[3:0]$134
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:79$135'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:82$139'.
+Creating decoders for process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:83$143'.
+Creating decoders for process `\des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+     1/3: $flatten\g_noise.u_noise.$0\lfsr[31:0]
+     2/3: $flatten\g_noise.u_noise.$0\acc_q[63:0]
+     3/3: $flatten\g_noise.u_noise.$0\junk_q[63:0]
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:61$261_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:61$262_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:61$263_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:63$264_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:63$265_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:63$266_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:65$267_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:65$268_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:65$269_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:67$270_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:67$271_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:67$272_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:69$273_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:69$274_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:69$275_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:71$276_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:71$277_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:71$278_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:73$279_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:73$280_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:73$281_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:75$282_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:75$283_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:75$284_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:77$285_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:77$286_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:77$287_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_key$rtl/fsm_ctrl.v:79$288_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_pt$rtl/fsm_ctrl.v:79$289_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.$flatten\u_fsm.$memwr$\rom_ct$rtl/fsm_ctrl.v:79$290_EN' from process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+No latch inferred for signal `\des_top.\u_des.two_shift$func$rtl/des_core.v:69$1.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+No latch inferred for signal `\des_top.\u_des.rot$func$rtl/des_core.v:69$2.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$54'.
+No latch inferred for signal `\des_top.\u_des.two_shift$func$rtl/des_core.v:70$3.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+No latch inferred for signal `\des_top.\u_des.rot$func$rtl/des_core.v:70$4.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$65'.
+No latch inferred for signal `\des_top.\u_des.des_pc2$func$rtl/des_core.v:71$5.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:71$71'.
+No latch inferred for signal `\des_top.\u_des.des_e$func$rtl/des_core.v:74$6.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:74$75'.
+No latch inferred for signal `\des_top.\u_des.des_s8$func$rtl/des_core.v:78$7.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+No latch inferred for signal `\des_top.\u_des.des_s7$func$rtl/des_core.v:78$8.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+No latch inferred for signal `\des_top.\u_des.des_s6$func$rtl/des_core.v:77$9.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+No latch inferred for signal `\des_top.\u_des.des_s5$func$rtl/des_core.v:77$10.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+No latch inferred for signal `\des_top.\u_des.des_s4$func$rtl/des_core.v:76$11.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+No latch inferred for signal `\des_top.\u_des.des_s3$func$rtl/des_core.v:76$12.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+No latch inferred for signal `\des_top.\u_des.des_s2$func$rtl/des_core.v:75$13.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+No latch inferred for signal `\des_top.\u_des.des_s1$func$rtl/des_core.v:75$14.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+No latch inferred for signal `\des_top.\u_des.des_p$func$rtl/des_core.v:79$15.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:79$135'.
+No latch inferred for signal `\des_top.\u_des.des_ip$func$rtl/des_core.v:82$16.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:82$139'.
+No latch inferred for signal `\des_top.\u_des.des_pc1$func$rtl/des_core.v:83$17.$result' from process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:83$143'.
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\des_top.\u_fsm.start' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$735' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.state' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$740' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.status_sel' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$745' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.key_o' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$750' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.pt_o' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$755' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.pass_led' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$760' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.fail_led' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$765' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.err_count' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$770' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.combo' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$775' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_fsm.gap_cnt' using process `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+  created $adff cell `$procdff$780' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.ciphertext' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$785' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.done' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$790' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.round_no' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$795' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.state' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$800' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.l_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$805' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.r_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$810' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.c_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$815' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.d_r' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$820' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.des_fp$func$rtl/des_core.v:123$18.$result' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$825' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\u_des.des_fp$func$rtl/des_core.v:123$18.x' using process `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+  created $adff cell `$procdff$830' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\g_noise.u_noise.junk_q' using process `\des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+  created $adff cell `$procdff$835' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\g_noise.u_noise.acc_q' using process `\des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+  created $adff cell `$procdff$840' with positive edge clock and positive level reset.
+Creating register for signal `\des_top.\g_noise.u_noise.lfsr' using process `\des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+  created $adff cell `$procdff$845' with positive edge clock and positive level reset.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+Removing empty process `des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:85$297'.
+Removing empty process `des_top.$flatten\u_fsm.$proc$rtl/fsm_ctrl.v:59$337'.
+Found and cleaned up 3 empty switches in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:85$39'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:69$49'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:69$54'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:70$60'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:70$65'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:71$71'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:74$75'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:78$79'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:78$86'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:77$93'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:77$100'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:76$107'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:76$114'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:75$121'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:75$128'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:79$135'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:82$139'.
+Removing empty process `des_top.$flatten\u_des.$proc$rtl/des_core.v:83$143'.
+Found and cleaned up 1 empty switch in `\des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+Removing empty process `des_top.$flatten\g_noise.u_noise.$proc$rtl/noise_gen.v:56$258'.
+Cleaned up 19 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~61 debug messages>
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 330 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 214 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 213 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~351 debug messages>
+Removed a total of 117 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$616.
+    dead port 2/2 on $mux $procmux$616.
+    dead port 1/2 on $mux $procmux$613.
+    dead port 2/2 on $mux $procmux$613.
+    dead port 1/2 on $mux $procmux$610.
+    dead port 2/2 on $mux $procmux$610.
+    dead port 1/2 on $mux $procmux$607.
+    dead port 2/2 on $mux $procmux$607.
+    dead port 1/2 on $mux $procmux$604.
+    dead port 2/2 on $mux $procmux$604.
+    dead port 1/2 on $mux $procmux$712.
+    dead port 2/2 on $mux $procmux$712.
+    dead port 1/2 on $mux $procmux$601.
+    dead port 2/2 on $mux $procmux$601.
+    dead port 1/2 on $mux $procmux$598.
+    dead port 2/2 on $mux $procmux$598.
+    dead port 1/2 on $mux $procmux$595.
+    dead port 2/2 on $mux $procmux$595.
+    dead port 1/2 on $mux $procmux$592.
+    dead port 2/2 on $mux $procmux$592.
+    dead port 1/2 on $mux $procmux$589.
+    dead port 2/2 on $mux $procmux$589.
+    dead port 1/2 on $mux $procmux$586.
+    dead port 2/2 on $mux $procmux$586.
+    dead port 1/2 on $mux $procmux$583.
+    dead port 2/2 on $mux $procmux$583.
+    dead port 1/2 on $mux $procmux$580.
+    dead port 2/2 on $mux $procmux$580.
+    dead port 1/2 on $mux $procmux$577.
+    dead port 2/2 on $mux $procmux$577.
+    dead port 1/2 on $mux $procmux$574.
+    dead port 2/2 on $mux $procmux$574.
+    dead port 1/2 on $mux $procmux$571.
+    dead port 2/2 on $mux $procmux$571.
+    dead port 1/2 on $mux $procmux$568.
+    dead port 2/2 on $mux $procmux$568.
+    dead port 1/2 on $mux $procmux$565.
+    dead port 2/2 on $mux $procmux$565.
+    dead port 1/2 on $mux $procmux$562.
+    dead port 2/2 on $mux $procmux$562.
+    dead port 1/2 on $mux $procmux$559.
+    dead port 2/2 on $mux $procmux$559.
+    dead port 1/2 on $mux $procmux$556.
+    dead port 2/2 on $mux $procmux$556.
+    dead port 1/2 on $mux $procmux$553.
+    dead port 2/2 on $mux $procmux$553.
+    dead port 1/2 on $mux $procmux$550.
+    dead port 2/2 on $mux $procmux$550.
+    dead port 1/2 on $mux $procmux$547.
+    dead port 2/2 on $mux $procmux$547.
+    dead port 1/2 on $mux $procmux$544.
+    dead port 2/2 on $mux $procmux$544.
+    dead port 1/2 on $mux $procmux$541.
+    dead port 2/2 on $mux $procmux$541.
+    dead port 1/2 on $mux $procmux$538.
+    dead port 2/2 on $mux $procmux$538.
+    dead port 1/2 on $mux $procmux$535.
+    dead port 2/2 on $mux $procmux$535.
+    dead port 1/2 on $mux $procmux$532.
+    dead port 2/2 on $mux $procmux$532.
+    dead port 1/2 on $mux $procmux$529.
+    dead port 2/2 on $mux $procmux$529.
+    dead port 1/2 on $mux $procmux$526.
+    dead port 2/2 on $mux $procmux$526.
+    dead port 1/2 on $mux $procmux$523.
+    dead port 2/2 on $mux $procmux$523.
+    dead port 1/2 on $mux $procmux$520.
+    dead port 2/2 on $mux $procmux$520.
+    dead port 1/2 on $mux $procmux$517.
+    dead port 2/2 on $mux $procmux$517.
+    dead port 1/2 on $mux $procmux$514.
+    dead port 2/2 on $mux $procmux$514.
+    dead port 1/2 on $mux $procmux$511.
+    dead port 2/2 on $mux $procmux$511.
+    dead port 1/2 on $mux $procmux$508.
+    dead port 2/2 on $mux $procmux$508.
+    dead port 1/2 on $mux $procmux$505.
+    dead port 2/2 on $mux $procmux$505.
+    dead port 1/2 on $mux $procmux$502.
+    dead port 2/2 on $mux $procmux$502.
+    dead port 1/2 on $mux $procmux$499.
+    dead port 2/2 on $mux $procmux$499.
+    dead port 1/2 on $mux $procmux$496.
+    dead port 2/2 on $mux $procmux$496.
+    dead port 1/2 on $mux $procmux$655.
+    dead port 2/2 on $mux $procmux$655.
+    dead port 1/2 on $mux $procmux$493.
+    dead port 2/2 on $mux $procmux$493.
+    dead port 1/2 on $mux $procmux$490.
+    dead port 2/2 on $mux $procmux$490.
+    dead port 1/2 on $mux $procmux$652.
+    dead port 2/2 on $mux $procmux$652.
+    dead port 1/2 on $mux $procmux$487.
+    dead port 2/2 on $mux $procmux$487.
+    dead port 1/2 on $mux $procmux$484.
+    dead port 2/2 on $mux $procmux$484.
+    dead port 1/2 on $mux $procmux$649.
+    dead port 2/2 on $mux $procmux$649.
+    dead port 1/2 on $mux $procmux$481.
+    dead port 2/2 on $mux $procmux$481.
+    dead port 1/2 on $mux $procmux$478.
+    dead port 2/2 on $mux $procmux$478.
+    dead port 1/2 on $mux $procmux$646.
+    dead port 2/2 on $mux $procmux$646.
+    dead port 1/2 on $mux $procmux$475.
+    dead port 2/2 on $mux $procmux$475.
+    dead port 1/2 on $mux $procmux$472.
+    dead port 2/2 on $mux $procmux$472.
+    dead port 1/2 on $mux $procmux$643.
+    dead port 2/2 on $mux $procmux$643.
+    dead port 1/2 on $mux $procmux$469.
+    dead port 2/2 on $mux $procmux$469.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 2/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$640.
+    dead port 2/2 on $mux $procmux$640.
+    dead port 1/2 on $mux $procmux$463.
+    dead port 2/2 on $mux $procmux$463.
+    dead port 1/2 on $mux $procmux$637.
+    dead port 2/2 on $mux $procmux$637.
+    dead port 1/2 on $mux $procmux$634.
+    dead port 2/2 on $mux $procmux$634.
+    dead port 1/2 on $mux $procmux$631.
+    dead port 2/2 on $mux $procmux$631.
+    dead port 1/2 on $mux $procmux$628.
+    dead port 2/2 on $mux $procmux$628.
+    dead port 1/2 on $mux $procmux$625.
+    dead port 2/2 on $mux $procmux$625.
+    dead port 1/2 on $mux $procmux$622.
+    dead port 2/2 on $mux $procmux$622.
+    dead port 1/2 on $mux $procmux$715.
+    dead port 2/2 on $mux $procmux$715.
+    dead port 1/2 on $mux $procmux$619.
+    dead port 2/2 on $mux $procmux$619.
+Removed 134 multiplexer ports.
+<suppressed ~65 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 146 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$765 ($adff) from module des_top (D = $procmux$427_Y, Q = \u_fsm.fail_led).
+Adding EN signal on $procdff$780 ($adff) from module des_top (D = $procmux$411_Y, Q = \u_fsm.gap_cnt).
+Adding EN signal on $procdff$770 ($adff) from module des_top (D = $flatten\u_fsm.$add$rtl/fsm_ctrl.v:107$304_Y, Q = \u_fsm.err_count).
+Adding EN signal on $procdff$815 ($adff) from module des_top (D = $procmux$669_Y, Q = \u_des.c_r).
+Adding EN signal on $procdff$805 ($adff) from module des_top (D = $procmux$683_Y, Q = \u_des.l_r).
+Adding EN signal on $procdff$800 ($adff) from module des_top (D = $procmux$693_Y, Q = \u_des.state).
+Adding EN signal on $procdff$755 ($adff) from module des_top (D = $flatten\u_fsm.$memrd$\rom_pt$rtl/fsm_ctrl.v:96$300_DATA, Q = \u_fsm.pt_o).
+Adding EN signal on $procdff$810 ($adff) from module des_top (D = $procmux$676_Y, Q = \u_des.r_r).
+Adding EN signal on $procdff$795 ($adff) from module des_top (D = $procmux$703_Y, Q = \u_des.round_no).
+Adding EN signal on $procdff$740 ($adff) from module des_top (D = $procmux$455_Y, Q = \u_fsm.state).
+Adding EN signal on $procdff$775 ($adff) from module des_top (D = $flatten\u_fsm.$ternary$rtl/fsm_ctrl.v:82$296_Y, Q = \u_fsm.combo).
+Adding EN signal on $procdff$820 ($adff) from module des_top (D = $procmux$662_Y, Q = \u_des.d_r).
+Adding EN signal on $procdff$840 ($adff) from module des_top (D = $flatten\g_noise.u_noise.$add$rtl/noise_gen.v:64$260_Y, Q = \g_noise.u_noise.acc_q).
+Adding EN signal on $procdff$760 ($adff) from module des_top (D = $procmux$433_Y, Q = \u_fsm.pass_led).
+Adding EN signal on $procdff$745 ($adff) from module des_top (D = \u_fsm.combo, Q = \u_fsm.status_sel).
+Adding EN signal on $procdff$845 ($adff) from module des_top (D = $flatten\g_noise.u_noise.$ternary$rtl/noise_gen.v:49$255_Y, Q = \g_noise.u_noise.lfsr).
+Adding EN signal on $procdff$835 ($adff) from module des_top (D = $flatten\g_noise.u_noise.$xor$rtl/noise_gen.v:52$257_Y, Q = \g_noise.u_noise.junk_q).
+Adding EN signal on $procdff$785 ($adff) from module des_top (D = { \u_des.l_r [24] \u_des.r_r [24] \u_des.l_r [16] \u_des.r_r [16] \u_des.l_r [8] \u_des.r_r [8] \u_des.l_r [0] \u_des.r_r [0] \u_des.l_r [25] \u_des.r_r [25] \u_des.l_r [17] \u_des.r_r [17] \u_des.l_r [9] \u_des.r_r [9] \u_des.l_r [1] \u_des.r_r [1] \u_des.l_r [26] \u_des.r_r [26] \u_des.l_r [18] \u_des.r_r [18] \u_des.l_r [10] \u_des.r_r [10] \u_des.l_r [2] \u_des.r_r [2] \u_des.l_r [27] \u_des.r_r [27] \u_des.l_r [19] \u_des.r_r [19] \u_des.l_r [11] \u_des.r_r [11] \u_des.l_r [3] \u_des.r_r [3] \u_des.l_r [28] \u_des.r_r [28] \u_des.l_r [20] \u_des.r_r [20] \u_des.l_r [12] \u_des.r_r [12] \u_des.l_r [4] \u_des.r_r [4] \u_des.l_r [29] \u_des.r_r [29] \u_des.l_r [21] \u_des.r_r [21] \u_des.l_r [13] \u_des.r_r [13] \u_des.l_r [5] \u_des.r_r [5] \u_des.l_r [30] \u_des.r_r [30] \u_des.l_r [22] \u_des.r_r [22] \u_des.l_r [14] \u_des.r_r [14] \u_des.l_r [6] \u_des.r_r [6] \u_des.l_r [31] \u_des.r_r [31] \u_des.l_r [23] \u_des.r_r [23] \u_des.l_r [15] \u_des.r_r [15] \u_des.l_r [7] \u_des.r_r [7] }, Q = \u_des.ciphertext).
+Adding EN signal on $procdff$750 ($adff) from module des_top (D = $flatten\u_fsm.$memrd$\rom_key$rtl/fsm_ctrl.v:95$299_DATA, Q = \u_fsm.key_o).
+Setting constant 0-bit at position 0 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 1 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 2 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 3 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 4 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 5 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 6 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 7 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 8 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 9 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 10 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 11 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 12 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 13 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 14 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 15 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 16 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 17 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 18 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 19 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 20 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 21 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 22 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 23 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 24 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 25 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 26 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 27 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 28 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 29 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 30 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 31 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 32 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 33 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 34 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 35 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 36 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 37 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 38 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 39 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 40 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 41 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 42 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 43 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 44 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 45 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 46 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 47 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 48 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 49 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 50 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 51 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 52 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 53 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 54 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 55 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 56 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 57 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 58 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 59 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 60 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 61 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 62 on $procdff$830 ($adff) from module des_top.
+Setting constant 0-bit at position 63 on $procdff$830 ($adff) from module des_top.
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 16 unused cells and 445 unused wires.
+<suppressed ~19 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~7 debug messages>
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 156 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 147 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 143 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 143 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+9.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing FSM pass (extract and optimize FSM).
+
+10.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+10.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+10.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 143 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 143 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+11.9. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing MEMORY pass.
+
+12.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+12.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+12.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+12.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$400'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$396'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$392'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$388'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$384'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$380'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$376'[0] in module `\des_top':
+    no output FF found.
+Checking read port `$auto$proc_rom.cc:155:do_switch$372'[0] in module `\des_top':
+    no output FF found.
+Checking read port `\u_fsm.rom_key'[0] in module `\des_top':
+    merging output FF to cell.
+Checking read port `\u_fsm.rom_pt'[0] in module `\des_top':
+    merging output FF to cell.
+Checking read port `\u_fsm.rom_ct'[0] in module `\des_top':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$400'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$396'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$392'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$388'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$384'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$380'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$376'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$372'[0] in module `\des_top':
+    no address FF found.
+Checking read port address `\u_fsm.rom_ct'[0] in module `\des_top':
+    address FF has async set and/or reset, not supported.
+
+12.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 2 unused cells and 130 unused wires.
+<suppressed ~3 debug messages>
+
+12.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+12.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+12.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$400 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$396 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$392 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$388 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$384 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$380 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$376 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$372 in module \des_top:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \u_fsm.rom_key in module \des_top:
+  created 10 $dff cells and 0 static cells of width 64.
+Extracted data FF from read port 0 of des_top.u_fsm.rom_key: $\u_fsm.rom_key$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \u_fsm.rom_pt in module \des_top:
+  created 10 $dff cells and 0 static cells of width 64.
+Extracted data FF from read port 0 of des_top.u_fsm.rom_pt: $\u_fsm.rom_pt$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \u_fsm.rom_ct in module \des_top:
+  created 10 $dff cells and 0 static cells of width 64.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~2 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 645 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 644 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~604 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 644 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 628 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 1 unused cells and 560 unused wires.
+<suppressed ~2 debug messages>
+
+13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~636 debug messages>
+
+13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 627 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing TECHMAP pass (map to technology primitives).
+
+14.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+14.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=64:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=64:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=64:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=5:B_WIDTH=5:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=8:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=8:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=8:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=4:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=4:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=4:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$le:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=4:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~1755 debug messages>
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~2224 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 5583 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 4729 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 4287 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 4140 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Computing hashes of 4135 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+<suppressed ~4344 debug messages>
+Removed a total of 1448 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 4135 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 132 unused cells and 764 unused wires.
+<suppressed ~133 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+<suppressed ~19 debug messages>
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 3984 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+15.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \des_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \des_top.
+Performed a total of 0 changes.
+
+15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\des_top'.
+Computing hashes of 3984 cells of `\des_top'.
+Finding duplicate cells in `\des_top'.
+Removed a total of 0 cells.
+
+15.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \des_top..
+
+15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module des_top.
+
+15.23. Finished fast OPT passes. (There is nothing left to do.)
+{
+   "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\des_top": {
+         "num_wires":         1056,
+         "num_wire_bits":     7108,
+         "num_pub_wires":     112,
+         "num_pub_wire_bits": 2145,
+         "num_ports":         12,
+         "num_port_bits":     182,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3984,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 523,
+            "$_DFFE_PN0P_": 467,
+            "$_DFFE_PN1P_": 20,
+            "$_DFF_PN0_": 2,
+            "$_MUX_": 2196,
+            "$_NOT_": 89,
+            "$_OR_": 360,
+            "$_XOR_": 324,
+            "$scopeinfo": 3
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1056,
+         "num_wire_bits":     7108,
+         "num_pub_wires":     112,
+         "num_pub_wire_bits": 2145,
+         "num_ports":         12,
+         "num_port_bits":     182,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3984,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 523,
+            "$_DFFE_PN0P_": 467,
+            "$_DFFE_PN1P_": 20,
+            "$_DFF_PN0_": 2,
+            "$_MUX_": 2196,
+            "$_NOT_": 89,
+            "$_OR_": 360,
+            "$_XOR_": 324,
+            "$scopeinfo": 3
+         }
+      }
+}
+
+End of script. Logfile hash: b770ed826c, time: 0.24s, user: 0.24s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 27% 22x opt_expr (0 sec), 17% 16x opt_clean (0 sec), ...
+
+CONFIGURATION: noise_only
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv -I rtl rtl/des_core.v; read_verilog -sv -I rtl rtl/fsm_ctrl.v; read_verilog -sv -I rtl rtl/noise_gen.v; read_verilog -sv -I rtl rtl/des_top.v; hierarchy -check -top noise_gen; flatten; proc; opt; fsm; opt; memory; opt; techmap; opt; stat -json' --
+
+1. Executing Verilog-2005 frontend: rtl/des_core.v
+Parsing SystemVerilog input from `rtl/des_core.v' to AST representation.
+Generating RTLIL representation for module `\des_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fsm_ctrl.v
+Parsing SystemVerilog input from `rtl/fsm_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\fsm_ctrl'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/noise_gen.v
+Parsing SystemVerilog input from `rtl/noise_gen.v' to AST representation.
+Generating RTLIL representation for module `\noise_gen'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/des_top.v
+Parsing SystemVerilog input from `rtl/des_top.v' to AST representation.
+Generating RTLIL representation for module `\des_top'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \noise_gen
+
+5.2. Analyzing design hierarchy..
+Top module:  \noise_gen
+Removing unused module `\des_top'.
+Removing unused module `\fsm_ctrl'.
+Removing unused module `\des_core'.
+Removed 3 unused modules.
+
+6. Executing FLATTEN pass (flatten design).
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/noise_gen.v:56$258 in module noise_gen.
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\noise_gen.$proc$rtl/noise_gen.v:56$258'.
+
+7.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+7.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\noise_gen.$proc$rtl/noise_gen.v:56$258'.
+     1/3: $0\lfsr[31:0]
+     2/3: $0\acc_q[63:0]
+     3/3: $0\junk_q[63:0]
+
+7.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\noise_gen.\junk_q' using process `\noise_gen.$proc$rtl/noise_gen.v:56$258'.
+  created $adff cell `$procdff$271' with positive edge clock and positive level reset.
+Creating register for signal `\noise_gen.\acc_q' using process `\noise_gen.$proc$rtl/noise_gen.v:56$258'.
+  created $adff cell `$procdff$276' with positive edge clock and positive level reset.
+Creating register for signal `\noise_gen.\lfsr' using process `\noise_gen.$proc$rtl/noise_gen.v:56$258'.
+  created $adff cell `$procdff$281' with positive edge clock and positive level reset.
+
+7.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\noise_gen.$proc$rtl/noise_gen.v:56$258'.
+Removing empty process `noise_gen.$proc$rtl/noise_gen.v:56$258'.
+Cleaned up 1 empty switch.
+
+7.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+<suppressed ~7 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 15 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Computing hashes of 13 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noise_gen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noise_gen.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 13 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$281 ($adff) from module noise_gen (D = $ternary$rtl/noise_gen.v:49$255_Y, Q = \lfsr).
+Adding EN signal on $procdff$276 ($adff) from module noise_gen (D = $add$rtl/noise_gen.v:64$260_Y, Q = \acc_q).
+Adding EN signal on $procdff$271 ($adff) from module noise_gen (D = $xor$rtl/noise_gen.v:52$257_Y, Q = \junk_q).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+Removed 5 unused cells and 19 unused wires.
+<suppressed ~6 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noise_gen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noise_gen.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 8 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing FSM pass (extract and optimize FSM).
+
+9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 8 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noise_gen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noise_gen.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 8 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+10.9. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing MEMORY pass.
+
+11.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+11.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+11.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+11.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+11.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+11.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+11.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+11.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+11.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+11.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 8 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noise_gen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noise_gen.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 8 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+12.9. Finished fast OPT passes. (There is nothing left to do.)
+
+13. Executing TECHMAP pass (map to technology primitives).
+
+13.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+13.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=64:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=64:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=64:B_WIDTH=64:A_WIDTH=64:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~584 debug messages>
+
+14. Executing OPT pass (performing simple optimizations).
+
+14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+<suppressed ~322 debug messages>
+
+14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 782 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Computing hashes of 738 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+<suppressed ~132 debug messages>
+Removed a total of 44 cells.
+
+14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noise_gen..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noise_gen.
+Performed a total of 0 changes.
+
+14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 738 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+Removed 50 unused cells and 58 unused wires.
+<suppressed ~51 debug messages>
+
+14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noise_gen..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noise_gen.
+Performed a total of 0 changes.
+
+14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noise_gen'.
+Computing hashes of 688 cells of `\noise_gen'.
+Finding duplicate cells in `\noise_gen'.
+Removed a total of 0 cells.
+
+14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noise_gen..
+
+14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noise_gen.
+
+14.16. Finished fast OPT passes. (There is nothing left to do.)
+{
+   "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\noise_gen": {
+         "num_wires":         234,
+         "num_wire_bits":     802,
+         "num_pub_wires":     10,
+         "num_pub_wire_bits": 292,
+         "num_ports":         6,
+         "num_port_bits":     163,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         688,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 229,
+            "$_DFFE_PN0P_": 128,
+            "$_DFFE_PN1P_": 20,
+            "$_MUX_": 3,
+            "$_NOT_": 35,
+            "$_OR_": 114,
+            "$_XOR_": 159
+         }
+      }
+   },
+      "design": {
+         "num_wires":         234,
+         "num_wire_bits":     802,
+         "num_pub_wires":     10,
+         "num_pub_wire_bits": 292,
+         "num_ports":         6,
+         "num_port_bits":     163,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         688,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 229,
+            "$_DFFE_PN0P_": 128,
+            "$_DFFE_PN1P_": 20,
+            "$_MUX_": 3,
+            "$_NOT_": 35,
+            "$_OR_": 114,
+            "$_XOR_": 159
+         }
+      }
+}
+
+End of script. Logfile hash: cf90fe571f, time: 0.07s, user: 0.07s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 48% 9x read_verilog (0 sec), 20% 1x techmap (0 sec), ...

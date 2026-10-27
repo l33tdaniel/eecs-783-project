@@ -1,0 +1,12 @@
+test_continuous_noise_and_model_length (test_reference.ReferenceChecks.test_continuous_noise_and_model_length) ... ok
+test_independent_des (test_reference.ReferenceChecks.test_independent_des) ... ok
+test_maximal_lfsr_period (test_reference.ReferenceChecks.test_maximal_lfsr_period) ... ok
+test_noise_mode_mismatch_is_fatal (test_reference.ReferenceChecks.test_noise_mode_mismatch_is_fatal) ... ok
+test_noise_recurrence_against_rtl_waveform (test_reference.ReferenceChecks.test_noise_recurrence_against_rtl_waveform) ... ok
+test_rtl_ciphertexts_and_comparison_coverage (test_reference.ReferenceChecks.test_rtl_ciphertexts_and_comparison_coverage) ... ok
+test_trigger_alignment_and_silent_null (test_reference.ReferenceChecks.test_trigger_alignment_and_silent_null) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.106s
+
+OK

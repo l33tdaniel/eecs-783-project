@@ -1,0 +1,18 @@
+{
+  "des_fsm": {
+    "cells": 3295,
+    "flip_flops": 341
+  },
+  "des_fsm_noise": {
+    "cells": 3984,
+    "flip_flops": 489
+  },
+  "noise_only": {
+    "cells": 688,
+    "flip_flops": 148
+  },
+  "overhead": {
+    "cells": 689,
+    "flip_flops": 148
+  }
+}
