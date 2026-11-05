@@ -1,0 +1,8 @@
+VCD info: dumpfile tb/des_top_tb.vcd opened for output.
+random vectors: 16/16 PASS; exact 1..16 round sequence PASS
+top loop: 30 completed comparisons PASS (noise OFF)
+top loop: 30 completed comparisons PASS (noise ON, enabled in round 8)
+manual selection / invalid selection fallback PASS
+baseline/noise-enabled DES equivalence PASS
+ALL TESTS PASSED
+project/tb/des_top_tb.v:137: $finish called at 29526000 (1ps)

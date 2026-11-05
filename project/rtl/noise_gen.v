@@ -28,13 +28,13 @@ module noise_gen (
     input  wire       rst_n,
     input  wire       noise_en,     // slide switch: 1 = inject, 0 = quiet
     output wire [31:0] lfsr_q,      // debug/monitor output
-    output reg  [63:0] junk_q,
-    output reg  [63:0] acc_q
+    (* preserve, noprune *) output reg  [63:0] junk_q,
+    (* preserve, noprune *) output reg  [63:0] acc_q
 );
     // Synthesis can remove registers without observable fan-out. Preserve the
     // switching load in the board implementation and verify its retention.
 
-    reg [31:0] lfsr;
+    (* preserve, noprune *) reg [31:0] lfsr;
     localparam [31:0] TAPS = 32'h8020_0003;
     localparam [31:0] SEED = 32'hA57F_13DB;  // any nonzero seed
 

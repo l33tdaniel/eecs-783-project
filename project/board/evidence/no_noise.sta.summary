@@ -1,0 +1,101 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'clk50'
+Slack : 17.097
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Setup 'des_clk'
+Slack : 987.731
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'des_clk'
+Slack : 0.354
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clk50'
+Slack : 0.355
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'des_clk'
+Slack : 995.103
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'des_clk'
+Slack : 4.170
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk50'
+Slack : 9.741
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'des_clk'
+Slack : 499.714
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'clk50'
+Slack : 17.258
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'des_clk'
+Slack : 988.191
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clk50'
+Slack : 0.316
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'des_clk'
+Slack : 0.316
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'des_clk'
+Slack : 995.482
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'des_clk'
+Slack : 3.757
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk50'
+Slack : 9.754
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'des_clk'
+Slack : 499.667
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'clk50'
+Slack : 18.874
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'des_clk'
+Slack : 994.995
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clk50'
+Slack : 0.148
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'des_clk'
+Slack : 0.148
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'des_clk'
+Slack : 997.582
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'des_clk'
+Slack : 1.912
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk50'
+Slack : 9.329
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'des_clk'
+Slack : 499.734
+TNS   : 0.000
+
+------------------------------------------------------------

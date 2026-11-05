@@ -1,0 +1,12 @@
+2026-11-04; daniel-ubuntu; source based on the initial project snapshot with the board changes listed below; Icarus Verilog 12.0 from Ubuntu package 12.0-2build2, temporarily extracted. Ubuntu Launchpad records publication for noble/amd64 on 2024-04-03: https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedBinaries&binary_name=iverilog&version=12.0-2build2&exact_match=true
+Commands (from repository root, substituting the installed Icarus paths when available):
+iverilog -g2012 -Wall -o /tmp/reference -I project/rtl -I project/tb project/rtl/des_core.v project/rtl/fsm_ctrl.v project/rtl/noise_gen.v project/rtl/des_top.v project/tb/des_top_tb.v
+iverilog -g2012 -Wall -o /tmp/board -I project/rtl project/rtl/des_core.v project/rtl/fsm_ctrl.v project/rtl/noise_gen.v project/rtl/des_top.v project/board/haha_top.v project/tb/haha_top_tb.v
+vvp -n /tmp/reference (from temporary directory containing tb/)
+vvp -n /tmp/board
+The verification used the existing extra test vectors without regenerating them. No physical measurements or hardware programming were performed.
+
+2026-11-05: The optional measurement-control design was simulated with Icarus Verilog 12.0 using the same temporary extraction:
+iverilog -g2012 -Wall -o /tmp/control -I project/rtl project/rtl/des_core.v project/rtl/fsm_ctrl.v project/rtl/noise_gen.v project/board/des_top_control.v project/board/haha_control_top.v project/tb/haha_control_tb.v
+vvp -n /tmp/control
+Quartus Prime Lite 25.1: quartus_sh --flow compile haha -c haha_control (from project/board); see control.fit.summary and control.sta.summary. Quartus reported successful JTAG configuration; see programming_control_2026-11-05.log. Physical control behavior has not yet been confirmed.

@@ -3,7 +3,7 @@
 // sel_sw selects a vector when sel_sw_en is high; otherwise the FSM
 // cycles through vectors 0..9. PASS/FAIL holds the last comparison.
 // Debug buses expose the noise state for simulation and synthesis.
-// Board wiring, clock division and pin constraints are still needed.
+// Board wiring and clock division are in board/haha_top.v.
 `timescale 1ns / 1ps
 
 module des_top #(
@@ -14,6 +14,7 @@ module des_top #(
     input  wire [3:0]  sel_sw,
     input  wire        sel_sw_en,
     input  wire        noise_en,
+    output wire        burst_marker,
     output wire [3:0]  status_sel,
     output wire        pass_led,
     output wire        fail_led,
@@ -56,6 +57,8 @@ module des_top #(
         .round_no  (round_no),
         .busy      (busy)
     );
+
+    assign burst_marker = start;
 
     // Parallel noise load: shares only clk/rst/enable -- no DES signals in,
     // no junk signals out into the datapath. (Project step 2c.)

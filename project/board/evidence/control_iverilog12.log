@@ -1,0 +1,2 @@
+CONTROL PASS: halt DES independently, run/freeze noise, resume DES
+project/tb/haha_control_tb.v:41: $finish called at 65490000 (1ps)

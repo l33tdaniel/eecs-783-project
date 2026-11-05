@@ -3,3 +3,9 @@ _build/
 **/__pycache__/
 *.py[cod]
 .venv/
+project/board/db/
+project/board/incremental_db/
+project/board/output_files/
+project/board/*.qws
+
+project/board/*.log

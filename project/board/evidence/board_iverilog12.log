@@ -1,0 +1,2 @@
+BOARD WRAPPER PASS: marker timing, fixed vector, noise enable/freeze, reset
+project/tb/haha_top_tb.v:62: $finish called at 177491000 (1ps)
