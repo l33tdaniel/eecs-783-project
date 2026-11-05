@@ -9,4 +9,4 @@ The verification used the existing extra test vectors without regenerating them.
 2026-11-05: The optional measurement-control design was simulated with Icarus Verilog 12.0 using the same temporary extraction:
 iverilog -g2012 -Wall -o /tmp/control -I project/rtl project/rtl/des_core.v project/rtl/fsm_ctrl.v project/rtl/noise_gen.v project/board/des_top_control.v project/board/haha_control_top.v project/tb/haha_control_tb.v
 vvp -n /tmp/control
-Quartus Prime Lite 25.1: quartus_sh --flow compile haha -c haha_control (from project/board); see control.fit.summary and control.sta.summary. Quartus reported successful JTAG configuration; see programming_control_2026-11-05.log. Physical control behavior has not yet been confirmed.
+Quartus Prime Lite 25.1: quartus_sh --flow compile haha -c haha_control (from project/board); see control.fit.summary and control.sta.summary. Quartus reported successful JTAG configuration; see programming_control_2026-11-05.log. Physical control behavior was confirmed on the board: S6 halted and resumed DES, and the noise indicator responded to its switch.
