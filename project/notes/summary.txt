@@ -1,0 +1,8 @@
+DES vectors must use independently computed ciphertexts; several published values were incorrect, and PC-1 ignores key parity bits.
+Reference checks used OpenSSL, PyCryptodome and independent DES implementations; compute expected ciphertext before diagnosing RTL mismatches.
+Generic synthesis reports 3,295 cells/341 FF for DES+FSM and 3,984 cells/489 FF with noise; MAX 10 fit/timing evidence is in board/evidence/.
+Published FPGA resource estimates vary by architecture and device; older small-LFSR estimates exclude the current accumulator and are not measured utilization.
+Before scope capture, verify board revision, sensing rail, measured clock and marker timing; nominal DES timing is 1 MHz, 18 slots and a 41-clock repeat.
+Use an instructor-approved sensing setup and identical settings; collect at least 64 noise-OFF and noise-ON traces for each of at least three fixed vectors.
+Capture DES-halted/noise-ON and fully halted controls, save raw metadata, align to the trigger and record reset/enable behavior because noise state persists.
+Physical scope measurements remain pending; model plots, constrained peaks and clock-frequency energy alone do not prove DES leakage or attack resistance.
