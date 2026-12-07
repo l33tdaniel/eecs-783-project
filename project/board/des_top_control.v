@@ -8,13 +8,17 @@
 `timescale 1ns / 1ps
 
 module des_top_control #(
-    parameter WITH_NOISE = 1
+    parameter WITH_NOISE = 1,
+    parameter NOISE_LOADS = 1,
+    parameter RANDOM_ENABLE = 0
 ) (
     input  wire        clk,
     input  wire        rst_n,
     input  wire [3:0]  sel_sw,
     input  wire        sel_sw_en,
     input  wire        halt_des,
+    input  wire        noise_clk,
+    input  wire        noise_rst_n,
     input  wire        noise_en,
     output wire        burst_marker,
     output wire [3:0]  status_sel,
@@ -64,18 +68,45 @@ module des_top_control #(
 
     assign burst_marker = start;
 
-    // Parallel noise load: shares only clk/rst/enable -- no DES signals in,
-    // no junk signals out into the datapath. (Project step 2c.)
+    // Parallel switching load with its own clock and reset controls.
+    genvar load_index;
     generate
         if (WITH_NOISE) begin : g_noise
+            wire [31:0] enable_bits;
+            if (RANDOM_ENABLE) begin : g_random_enable
+                reg [31:0] schedule;
+                always @(posedge noise_clk or negedge noise_rst_n) begin
+                    if (!noise_rst_n)
+                        schedule <= 32'hC3D2_E1F7;
+                    else if (noise_en)
+                        schedule <= (schedule >> 1) ^
+                                    (schedule[0] ? 32'h8020_0003 : 32'd0);
+                end
+                assign enable_bits = schedule;
+            end else begin : g_continuous_enable
+                assign enable_bits = 32'hFFFF_FFFF;
+            end
             noise_gen u_noise (
-                .clk      (clk),
-                .rst_n    (rst_n),
-                .noise_en (noise_en),
+                .clk      (noise_clk),
+                .rst_n    (noise_rst_n),
+                .noise_en (noise_en && enable_bits[0]),
                 .lfsr_q   (lfsr_dbg),
                 .junk_q   (noise_dbg_junk),
                 .acc_q    (noise_dbg_acc)
             );
+            // Keep the first load on the debug buses. The extra loads keep
+            // their switching registers through noise_gen's preserve attributes.
+            for (load_index = 1; load_index < NOISE_LOADS; load_index = load_index + 1) begin : g_extra_load
+                localparam [31:0] LOAD_SEED = 32'h9E37_79B9 * load_index;
+                noise_gen #(.SEED(LOAD_SEED)) u_noise (
+                    .clk      (noise_clk),
+                    .rst_n    (noise_rst_n),
+                    .noise_en (noise_en && enable_bits[(7 * load_index) % 32]),
+                    .lfsr_q   (),
+                    .junk_q   (),
+                    .acc_q    ()
+                );
+            end
         end else begin : g_no_noise
             assign lfsr_dbg = 32'd0;
             assign noise_dbg_junk = 64'd0;

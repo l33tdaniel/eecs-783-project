@@ -23,7 +23,9 @@
 // ---------------------------------------------------------------------------
 `timescale 1ns / 1ps
 
-module noise_gen (
+module noise_gen #(
+    parameter [31:0] SEED = 32'hA57F_13DB
+) (
     input  wire       clk,
     input  wire       rst_n,
     input  wire       noise_en,     // slide switch: 1 = inject, 0 = quiet
@@ -36,7 +38,7 @@ module noise_gen (
 
     (* preserve, noprune *) reg [31:0] lfsr;
     localparam [31:0] TAPS = 32'h8020_0003;
-    localparam [31:0] SEED = 32'hA57F_13DB;  // any nonzero seed
+
 
     wire bit_out = lfsr[0];
     wire [31:0] lfsr_next = bit_out ? ({1'b0, lfsr[31:1]} ^ TAPS)

@@ -18,16 +18,16 @@
 # -------------------------------------------------------------------------- #
 #
 # Quartus Prime
-# Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-# Date created = 00:23:08  November 05, 2026
+# Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+# Date created = 15:49:08  November 29, 2026
 #
 # -------------------------------------------------------------------------- #
 
-QUARTUS_VERSION = "25.1"
-DATE = "00:23:08  November 05, 2026"
+QUARTUS_VERSION = "24.1"
+DATE = "15:49:08  November 29, 2026"
 
 # Revisions
 
 PROJECT_REVISION = "haha_control"
-PROJECT_REVISION = "haha_no_noise"
 PROJECT_REVISION = "haha"
+PROJECT_REVISION = "haha_no_noise"
